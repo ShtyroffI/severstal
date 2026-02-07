@@ -1,0 +1,11 @@
+services:
+  web:
+    build: .
+    container_name: severstal_api_container
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - DATABASE_URL=sqlite:///./data/severstal_test.db
+    restart: always
